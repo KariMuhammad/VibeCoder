@@ -1,4 +1,6 @@
-// Gamified Kanban Board - Main Script
+// ============================================
+// Task Quest — Gamified Kanban Board
+// ============================================
 
 class KanbanBoard {
   constructor() {
@@ -12,12 +14,14 @@ class KanbanBoard {
     this.init();
   }
 
+  // ---- Initialization ----
   init() {
     this.setupEventListeners();
     this.createDefaultUsers();
     this.render();
   }
 
+  // ---- Event Listeners ----
   setupEventListeners() {
     // Task Modal
     const taskModal = document.getElementById("taskModal");
@@ -85,6 +89,7 @@ class KanbanBoard {
     this.setupDragAndDrop();
   }
 
+  // ---- Default Data ----
   createDefaultUsers() {
     if (this.users.length === 0) {
       this.users = [
@@ -96,6 +101,7 @@ class KanbanBoard {
     }
   }
 
+  // ---- Modals ----
   openTaskModal() {
     const modal = document.getElementById("taskModal");
     modal.classList.add("active");
@@ -122,6 +128,7 @@ class KanbanBoard {
     this.renderLeaderboard();
   }
 
+  // ---- CRUD Operations ----
   handleCreateTask(e) {
     e.preventDefault();
 
@@ -214,6 +221,7 @@ class KanbanBoard {
     });
   }
 
+  // ---- Drag & Drop ----
   setupDragAndDrop() {
     // We'll use event delegation
     document.addEventListener("dragstart", (e) => this.handleDragStart(e));
@@ -294,6 +302,7 @@ class KanbanBoard {
     this.render();
   }
 
+  // ---- Achievements & Gamification ----
   checkAchievements(user) {
     if (!this.achievements[user.id]) {
       this.achievements[user.id] = [];
@@ -361,6 +370,7 @@ class KanbanBoard {
     this.showToast("Task deleted", "info");
   }
 
+  // ---- Rendering ----
   render() {
     this.renderSidebar();
     this.renderBoard();
@@ -447,6 +457,7 @@ class KanbanBoard {
     card.className = "task-card";
     card.draggable = true;
     card.dataset.id = task.id;
+    card.dataset.priority = task.priority;
 
     const user = this.users.find((u) => u.id === task.assigneeId);
     const priorityColor = {
@@ -585,6 +596,7 @@ class KanbanBoard {
     });
   }
 
+  // ---- Utilities ----
   showToast(message, type = "info") {
     const toast = document.getElementById("toast");
     toast.textContent = message;
@@ -601,7 +613,7 @@ class KanbanBoard {
     localStorage.setItem("achievements", JSON.stringify(this.achievements));
   }
 
-  // Edit Task Methods
+  // ---- Edit Task ----
   openEditModal(taskId) {
     this.editingTaskId = taskId;
     const task = this.tasks.find((t) => t.id === taskId);
@@ -864,8 +876,7 @@ class KanbanBoard {
   }
 }
 
-// Initialize the board
-let board;
+// ---- Bootstrap ----
 document.addEventListener("DOMContentLoaded", () => {
-  board = new KanbanBoard();
+  window.board = new KanbanBoard();
 });
